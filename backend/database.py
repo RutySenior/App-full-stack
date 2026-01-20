@@ -21,6 +21,13 @@ class TaskDatabase:
             db=self.db,
             cursorclass=pymysql.cursors.DictCursor
         )
+    
+    def create_task(self, title):
+        with pymysql.connect(**self.conn_params) as conn:
+            with conn.cursor() as cur:
+                # Qui inseriamo il titolo e il valore booleano False
+                cur.execute("INSERT INTO tasks (title, completed) VALUES (%s, %s)", (title, False))
+            conn.commit()
 
     def get_all_tasks(self):
         with self.get_connection() as conn:
